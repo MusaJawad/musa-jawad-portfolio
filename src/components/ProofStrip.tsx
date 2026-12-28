@@ -1,15 +1,15 @@
 const proofItems = [
   {
-    label: 'What I ship',
-    value: 'API endpoints, SQL-backed features, frontend product flows, automation, and user-facing tools',
+    label: 'Production ownership',
+    value: 'Built, deployed, and maintain DayhomeFlow for active Calgary dayhome users.',
   },
   {
-    label: 'Project material',
-    value: 'Screenshots, demo videos, PDF reports, architecture diagrams, and technical case studies',
+    label: 'Backend experience',
+    value: 'REST APIs, SQL-backed workflows, authentication, caching, external integrations, and deployment.',
   },
   {
-    label: 'Technical topics',
-    value: 'WebSocket sync, OCR preprocessing, U-Net metrics, cloud benchmarks, and Django/DRF architecture',
+    label: 'Technical evidence',
+    value: 'Live applications, project walkthroughs, architecture diagrams, reports, screenshots, and source code.',
   },
 ];
 

@@ -1,121 +1,65 @@
-import { FormEvent, useState } from 'react';
+import { useState } from 'react';
 import type { Profile } from '../types';
 
 export function Contact({ profile }: { profile: Profile }) {
-  const [form, setForm] = useState({ name: '', email: '', company: '', message: '' });
   const [feedback, setFeedback] = useState('');
 
-  function buildEmail() {
-    const subject = `Portfolio message from ${form.name}${form.company ? ` at ${form.company}` : ''}`;
-    const body =
-      `Name: ${form.name}\n` +
-      `Email: ${form.email}\n` +
-      `Company / context: ${form.company || 'N/A'}\n\n` +
-      `${form.message}`;
-
-    return { subject, body };
-  }
-
-  function handleSubmit(event: FormEvent) {
-    event.preventDefault();
-
-    const { subject, body } = buildEmail();
-
-    const gmailUrl =
-      `https://mail.google.com/mail/?view=cm&fs=1` +
-      `&to=${encodeURIComponent(profile.email)}` +
-      `&su=${encodeURIComponent(subject)}` +
-      `&body=${encodeURIComponent(body)}`;
-
-    const opened = window.open(gmailUrl, '_blank', 'noopener,noreferrer');
-
-    if (!opened) {
-      setFeedback('Popup blocked. Use the email link or copy the message instead.');
-    } else {
-      setFeedback('Email draft opened in a new tab.');
-    }
-  }
-
-  async function copyMessage() {
-    const { subject, body } = buildEmail();
-    const text = `To: ${profile.email}\nSubject: ${subject}\n\n${body}`;
-
+  async function copyEmail() {
     try {
-      await navigator.clipboard.writeText(text);
-      setFeedback('Message copied. Paste it into your email app.');
+      await navigator.clipboard.writeText(profile.email);
+      setFeedback('Email address copied.');
     } catch {
-      setFeedback('Could not copy automatically. You can email me directly using the link on the left.');
+      setFeedback(`Copy failed. Email me directly at ${profile.email}.`);
     }
   }
 
   return (
-    <div className="contact-card">
+    <div className="contact-card contact-card-simple">
       <div>
         <div className="section-kicker">Contact</div>
-        <h2>Hiring for a junior backend or full-stack role?</h2>
+        <h2>Looking for a backend engineer who can also ship the product?</h2>
         <p className="muted">
-          I am looking for a team where I can contribute to APIs, product features,
-          internal tools, automation, and data-backed systems while growing fast.
+          I’m interested in backend, .NET, and full-stack software engineering opportunities where
+          I can contribute to APIs, database-backed features, internal tools, and production web applications.
         </p>
-
-        <div className="contact-links">
-          <a href={`mailto:${profile.email}`}>{profile.email}</a>
-          <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-          <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
-        </div>
+        <p className="contact-note">
+          The fastest way to reach me is by email. You can also review my LinkedIn, GitHub, or current resume.
+        </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="contact-form">
-        <label>
-          Name
-          <input
-            required
-            value={form.name}
-            onChange={(e) => setForm({ ...form, name: e.target.value })}
-          />
-        </label>
+      <div className="contact-action-grid" aria-label="contact options">
+        <a className="contact-action primary-contact-action" href={`mailto:${profile.email}`}>
+          <span>Email</span>
+          <strong>{profile.email}</strong>
+        </a>
 
-        <label>
-          Email
-          <input
-            required
-            type="email"
-            value={form.email}
-            onChange={(e) => setForm({ ...form, email: e.target.value })}
-          />
-        </label>
+        <button className="contact-action copy-contact-action" type="button" onClick={copyEmail}>
+          <span>Quick action</span>
+          <strong>Copy email address</strong>
+        </button>
 
-        <label>
-          Company / context
-          <input
-            value={form.company}
-            onChange={(e) => setForm({ ...form, company: e.target.value })}
-          />
-        </label>
+        <a className="contact-action" href={profile.linkedin} target="_blank" rel="noreferrer">
+          <span>Professional profile</span>
+          <strong>LinkedIn</strong>
+        </a>
 
-        <label>
-          Message
-          <textarea
-            required
-            rows={5}
-            value={form.message}
-            onChange={(e) => setForm({ ...form, message: e.target.value })}
-          />
-        </label>
+        <a className="contact-action" href={profile.github} target="_blank" rel="noreferrer">
+          <span>Source code</span>
+          <strong>GitHub</strong>
+        </a>
 
-        <div className="form-actions">
-          <button type="submit">Open Gmail draft</button>
-          <button type="button" className="secondary-button" onClick={copyMessage}>
-            Copy message
-          </button>
-        </div>
+        <a className="contact-action" href={profile.resume} target="_blank" rel="noreferrer">
+          <span>Application document</span>
+          <strong>Download resume</strong>
+        </a>
 
-        <p className="form-feedback">
-          This static form opens a prepared email draft instead of storing messages on a server.
-        </p>
+        <a className="contact-action" href="#case-study">
+          <span>Flagship work</span>
+          <strong>Review DayhomeFlow</strong>
+        </a>
 
-        {feedback && <p className="form-feedback success">{feedback}</p>}
-      </form>
+        {feedback ? <p className="contact-feedback" role="status">{feedback}</p> : null}
+      </div>
     </div>
   );
 }

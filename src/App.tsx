@@ -16,14 +16,20 @@ import { ClientFeedback } from './components/ClientFeedback';
 export default function App() {
   const stats = useMemo(
     () => [
-      { label: 'Software internships', value: '2' },
-      { label: 'Production users', value: 'Calgary dayhomes' },
-      { label: 'Core stack', value: '.NET / React / PostgreSQL' },
+      { label: 'Relevant internships', value: '2' },
+      { label: 'Production product', value: 'DayhomeFlow' },
+      { label: 'Core stack', value: '.NET / PostgreSQL / React' },
     ],
     []
   );
 
-  const featuredProject = projects[0];
+  const featuredProject = projects.find((project) => project.slug === 'dayhomeflow') ?? projects[0];
+  const selectedProjects = projects
+    .filter((project) => project.featured && project.slug !== 'dayhomeflow')
+    .sort((a, b) => a.order - b.order);
+  const additionalProjects = projects
+    .filter((project) => !project.featured)
+    .sort((a, b) => a.order - b.order);
 
   return (
     <div className="site-shell">
@@ -39,7 +45,7 @@ export default function App() {
           <div className="section-kicker">Featured case study</div>
 
           <div className="section-headline tight-headline">
-            <h2>Production full-stack platform used by Calgary dayhome providers.</h2>
+            <h2>A production platform actively used by Calgary dayhome providers.</h2>
             <p>C# / ASP.NET Core / EF Core / PostgreSQL / React / TypeScript</p>
           </div>
 
@@ -50,17 +56,66 @@ export default function App() {
           <div className="section-kicker">Selected work</div>
 
           <div className="section-headline">
-            <h2>Projects with demos, screenshots, reports, and technical breakdowns.</h2>
+            <h2>Backend depth, production delivery, and technical range.</h2>
             <p>
-              Practical builds across C#/.NET APIs, full-stack platforms, real-time systems,
-              OCR workflows, AI/data projects, and frontend applications.
+              Four focused examples covering API development, distributed systems, client work,
+              OCR workflows, and full-stack product delivery.
             </p>
           </div>
 
           <div className="project-grid">
-            {projects.map((project) => (
+            {selectedProjects.map((project) => (
               <ProjectCard key={project.id} project={project} />
             ))}
+          </div>
+        </section>
+
+        <section className="section container compact-section" aria-labelledby="additional-projects-title">
+          <div className="section-kicker">Additional projects</div>
+
+          <div className="section-headline simple-headline">
+            <h2 id="additional-projects-title">More academic and exploratory work.</h2>
+            <p>
+              Supporting projects that show frontend implementation, testing, product design,
+              machine learning, and cloud-performance analysis.
+            </p>
+          </div>
+
+          <div className="additional-project-grid">
+            {additionalProjects.map((project) => {
+              const links = [
+                ...(project.demo_url ? [{ label: 'Live demo', href: project.demo_url }] : []),
+                ...(project.github_url ? [{ label: 'GitHub', href: project.github_url }] : []),
+                ...(project.links || []),
+              ];
+
+              return (
+                <article className="additional-project-card" key={project.id}>
+                  <div className="project-meta">
+                    <span>{project.year}</span>
+                    <span>{project.stack_list.slice(0, 3).join(' / ')}</span>
+                  </div>
+                  <h3>{project.title}</h3>
+                  <p>{project.tagline}</p>
+
+                  <div className="chip-row compact-chips">
+                    {project.stack_list.slice(0, 5).map((item) => (
+                      <span className="chip" key={item}>{item}</span>
+                    ))}
+                  </div>
+
+                  {links.length ? (
+                    <div className="project-links compact-links">
+                      {links.map((link) => (
+                        <a key={link.href + link.label} href={link.href} target="_blank" rel="noreferrer">
+                          {link.label} →
+                        </a>
+                      ))}
+                    </div>
+                  ) : null}
+                </article>
+              );
+            })}
           </div>
         </section>
 
@@ -78,11 +133,11 @@ export default function App() {
           <div>
             <div className="section-kicker">Technical range</div>
 
-            <h2>C#/.NET backend strength with full-stack execution.</h2>
+            <h2>Backend engineering supported by full-stack execution.</h2>
 
             <p className="muted">
-              APIs, authentication, databases, deployment, frontend implementation, and
-              data/AI workflows — grouped by what I can use in real projects.
+              APIs, authentication, relational databases, deployment, frontend implementation,
+              real-time communication, and selected data and computer-vision workflows.
             </p>
           </div>
 
@@ -93,10 +148,10 @@ export default function App() {
           <div className="section-kicker">Experience</div>
 
           <div className="section-headline">
-            <h2>Internship experience plus client-facing production work.</h2>
+            <h2>Software internships and client-facing production work.</h2>
             <p>
-              Focused on backend features, APIs, SQL, performance improvements, production fixes,
-              and shipping real user-facing software.
+              Experience translating business needs into software, building workflow logic,
+              integrating APIs, working with SQL, and maintaining real customer-facing products.
             </p>
           </div>
 
@@ -107,10 +162,10 @@ export default function App() {
           <div className="section-kicker">Client feedback</div>
 
           <div className="section-headline simple-headline">
-            <h2>5-star feedback from past web development projects.</h2>
+            <h2>5-star feedback from delivered software projects.</h2>
             <p>
-              Feedback from internship/client-style projects involving website development,
-              performance optimization, backend features, and page creation.
+              Feedback from internship and client engagements involving web development,
+              performance work, backend functionality, and production delivery.
             </p>
           </div>
 

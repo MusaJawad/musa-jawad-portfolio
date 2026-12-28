@@ -44,19 +44,19 @@ function getWalkthroughItems(project: Project): string[] {
 
   if (project.slug === 'job-tracker-api') {
     return [
-      'How JWT register/login protects user-specific job application records.',
+      'How RESTful endpoints organize job application records and status changes.',
       'How DTOs, validation, and controller endpoints structure the API cleanly.',
       'How EF Core migrations, SQLite persistence, and Swagger documentation support backend review.',
-      'What I would add next: PostgreSQL deployment, frontend dashboard, and automated API tests.'
+      'What I would add next: authentication, PostgreSQL deployment, automated tests, and a frontend dashboard.'
     ];
   }
 
   if (project.slug === 'distributed-agario-clone') {
     return [
-      'How the client sends movement and game events through WebSockets.',
-      'How proxy routing, replica health checks, and backend responsibilities are separated.',
-      'Why passive replication and Lamport timestamps help reason about consistency.',
-      'What I would improve next: load testing, observability, and deployment automation.'
+      'How our team separated the Phaser client, proxy routing, Django services, and persistence.',
+      'How WebSockets synchronized movement and game events across the system.',
+      'How passive replication, health checks, and Lamport timestamps supported consistency discussions.',
+      'My contribution, the trade-offs we documented, and what I would improve next.'
     ];
   }
 
@@ -96,7 +96,7 @@ function getMediaNote(project: Project) {
       label: 'Backend API',
       title: 'Secure ASP.NET Core API',
       body:
-        'JWT authentication, protected CRUD endpoints, user-owned data access, EF Core migrations, and Swagger documentation.'
+        'RESTful CRUD endpoints, SQLite persistence, EF Core migrations, DTO-based requests, validation, and Swagger documentation.'
     };
   }
 

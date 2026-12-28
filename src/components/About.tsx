@@ -9,34 +9,33 @@ export function About() {
         />
         <div className="about-photo-badge">
           <span>Calgary-based</span>
-          <strong>Backend / Full-stack software engineer</strong>
+          <strong>Backend Software Engineer</strong>
         </div>
       </div>
 
       <div className="about-copy">
         <div className="section-kicker">About me</div>
-        <h2>Backend-focused, hands-on, and creatively technical.</h2>
+        <h2>Backend-focused, hands-on, and motivated by real user problems.</h2>
         <p>
-          I’m a software engineering graduate based in Calgary, focused on backend and full-stack development.
-          I enjoy building practical systems with APIs, databases, automation, and clean user-facing workflows.
-          My strongest interests are backend architecture, SaaS-style products, AI/data-driven tools, and game systems
-          that require real-time communication.I build API-driven web apps, backend systems, automation tools, 
-          and data/AI projects using C#, ASP.NET Core, Python, Django, JavaScript/TypeScript, SQL, and React. T
-          his site collects my project walkthroughs, screenshots, reports, demo videos, and technical breakdowns in one place.
+          I’m a Software Engineering graduate from the University of Calgary focused on backend
+          and full-stack product development. I have professional experience building API
+          integrations, SQL-backed features, legal workflow tools, e-commerce software, and
+          customer-facing web applications.
         </p>
         <p>
-          Outside of coding, I work on game ideas, pixel art, and projects where I can mix technical problem-solving
-          with creativity. I’m looking for a team where I can keep learning fast, contribute to real products,
-          and grow into a strong software engineer.
+          My flagship project, DayhomeFlow, is actively used by Calgary dayhome providers. I enjoy
+          turning operational problems into reliable APIs, database-backed workflows, automation,
+          and clear user experiences. Outside of software engineering, I create pixel art and
+          experiment with game-development ideas.
         </p>
         <div className="about-highlight-grid">
           <div>
-            <span>Focus</span>
-            <strong>APIs, data workflows, automation, and full-stack product features</strong>
+            <span>Engineering focus</span>
+            <strong>Backend APIs, relational data, production deployment, and product workflows</strong>
           </div>
           <div>
-            <span>Personality</span>
-            <strong>Curious, hands-on, persistent, and comfortable debugging messy systems</strong>
+            <span>Working style</span>
+            <strong>Curious, dependable, collaborative, and persistent when debugging complex systems</strong>
           </div>
         </div>
       </div>
