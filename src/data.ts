@@ -3,7 +3,7 @@ import type { Job, Link, Project, SmallProject, Testimonial } from './types';
 export const email = 'musajawad72@gmail.com';
 export const resume = '/Musa_Jawad_Resume.pdf';
 export const github = 'https://github.com/MusaJawad';
-export const linkedin = 'https://www.linkedin.com/in/musa-jawad-208807239';
+export const linkedin = 'https://www.linkedin.com/in/musa-jawad/';
 
 export const dayhomeflowLinks: Link[] = [
   { label: 'Open DayhomeFlow', href: 'https://dayhome-flow.vercel.app' },
