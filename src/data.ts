@@ -31,9 +31,9 @@ export const projects: Project[] = [
   },
   {
     title: 'IntelliPK',
-    year: '2025 to now',
+    year: '2025 to 2026',
     kind: 'Freelance client',
-    text: 'A water filtration company in Pakistan had no website. I worked with the founder to pick Shopify, customized the product and service pages, and launched it. I still maintain it.',
+    text: 'A water filtration company in Pakistan had no website. I worked with the founder to pick Shopify, customized the product and service pages, and launched it. I maintained it until December 2026.',
     stack: 'Shopify, Liquid, JavaScript, HTML, CSS',
     links: [{ label: 'Visit intellipk.com', href: 'https://intellipk.com' }],
     image: '/assets/projects/intellipk-homepage.webp',
@@ -98,8 +98,8 @@ export const jobs: Job[] = [
   {
     role: 'Freelance software developer',
     organization: 'IntelliPK',
-    dates: '2025 to now',
-    points: ['Launched the company’s first website and look after it: new features, content and support.'],
+    dates: 'Aug 2025 to Dec 2026',
+    points: ['Launched the company’s first website, then handled every update and taught the owner to run it.'],
   },
   {
     role: 'Software developer intern',
