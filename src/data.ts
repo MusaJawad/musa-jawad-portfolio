@@ -18,7 +18,7 @@ export const readerLinks: Link[] = [
 export const projects: Project[] = [
   {
     title: 'Multiplayer Agar.io clone',
-    year: '2026',
+    year: '2025',
     kind: 'Team of five, University of Calgary',
     text: 'Players in different browsers share one game and see each other move. A proxy sends every move to a main server, which copies the game to backups. If the main server goes down, the backups elect a new one.',
     stack: 'Django, WebSockets, Phaser, TypeScript, SQL',
