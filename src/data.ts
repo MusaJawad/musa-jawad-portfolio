@@ -88,6 +88,14 @@ export const smallProjects: SmallProject[] = [
 
 export const jobs: Job[] = [
   {
+    role: 'Repair technician',
+    organization: 'CaseMogul',
+    dates: 'Dec 2026 to now',
+    points: [
+      'Repair phones, laptops and workstations, from diagnosis to parts, and explain the problem and the fix to customers.',
+    ],
+  },
+  {
     role: 'Freelance software developer',
     organization: 'IntelliPK',
     dates: '2025 to now',
