@@ -33,7 +33,7 @@ export const projects: Project[] = [
     title: 'IntelliPK',
     year: '2025 to 2026',
     kind: 'Freelance client',
-    text: 'A water filtration company in Pakistan had no website. I worked with the founder to pick Shopify, customized the product and service pages, and launched it. I maintained it until December 2026.',
+    text: 'A water filtration company in Pakistan had no website. I worked with the founder to pick Shopify, customized the product and service pages, and launched it. It scores 98 for mobile performance and 100 for SEO on PageSpeed Insights. I maintained it until December 2026.',
     stack: 'Shopify, Liquid, JavaScript, HTML, CSS',
     links: [{ label: 'Visit intellipk.com', href: 'https://intellipk.com' }],
     image: '/assets/projects/intellipk-homepage.webp',
@@ -43,7 +43,7 @@ export const projects: Project[] = [
   },
   {
     title: 'MediScanner',
-    year: '2025',
+    year: 'Sep 2023 to Jun 2025',
     kind: 'Team project',
     text: 'Medicine labels are hard to read, especially for older people. Take a photo and MediScanner finds the Canadian drug number, looks it up, and shows the dosage, interactions and side effects. We also built a stand that holds the package for the camera.',
     stack: 'React, Node.js, Firebase, PaddleOCR, Capacitor',
@@ -68,7 +68,7 @@ export const smallProjects: SmallProject[] = [
   },
   {
     title: 'Brain tumour segmentation',
-    text: 'A U-Net that outlines tumours in MRI images, with a look at where it gets them wrong.',
+    text: 'A U-Net that outlines tumours in MRI scans, built with two classmates. Overall Dice score 0.91, IoU 0.83. The report also shows where it gets them wrong.',
     links: [
       { label: 'Report', href: '/assets/reports/brain-tumor-segmentation-report.pdf' },
       { label: 'Slides', href: '/assets/reports/brain-tumor-segmentation-slides.pdf' },
