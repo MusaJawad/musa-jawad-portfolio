@@ -16,6 +16,11 @@ export function Experience() {
           <article className="job">
             <h3>University of Calgary</h3>
             <p className="quiet">BSc in Software Engineering, 2021 to 2025</p>
+            <p>Dean’s List, Winter 2024.</p>
+          </article>
+          <article className="job">
+            <h3>Foundational C# with Microsoft</h3>
+            <p className="quiet">freeCodeCamp certification, Jul 2026</p>
           </article>
         </div>
         <div className="quotes">
