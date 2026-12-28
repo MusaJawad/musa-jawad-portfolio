@@ -1,72 +1,34 @@
-export type Profile = {
-  name: string;
-  title: string;
-  location: string;
-  email: string;
-  linkedin: string;
-  github: string;
-  resume: string;
-  availability: string;
-  intro: string;
-};
-
-export type ProjectLink = {
-  label: string;
-  href: string;
-};
+export type Link = { label: string; href: string };
 
 export type Project = {
-  id: number;
   title: string;
-  slug: string;
-  tagline: string;
-  summary: string;
-  problem: string;
-  solution: string;
-  impact: string;
-  stack: string;
-  stack_list: string[];
-  github_url: string;
-  demo_url: string;
-  image_url: string;
-  image_alt: string;
-  video_url?: string;
-  video_poster?: string;
-  gallery?: string[];
-  links?: ProjectLink[];
-  evidence?: string[];
-  featured: boolean;
-  order: number;
   year: string;
+  kind: string;
+  text: string;
+  stack: string;
+  links: Link[];
+  image: string;
+  alt: string;
+  width: number;
+  height: number;
+  video?: string;
 };
 
-export type Experience = {
-  id: number;
+export type SmallProject = {
+  title: string;
+  text: string;
+  links: Link[];
+};
+
+export type Job = {
   role: string;
   organization: string;
-  location: string;
-  start: string;
-  end: string;
-  summary: string;
-  highlight_list: string[];
-  order: number;
+  dates: string;
+  points: string[];
 };
-
-export type Skill = {
-  id: number;
-  name: string;
-  category: 'backend' | 'frontend' | 'data_ai' | 'tools';
-  order: number;
-};
-
 
 export type Testimonial = {
-  id: number;
-  rating: string;
   quote: string;
   author: string;
-  role: string;
-  organization: string;
-  project: string;
-  date: string;
+  from: string;
 };

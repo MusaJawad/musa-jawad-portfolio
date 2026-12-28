@@ -1,44 +1,34 @@
-import type { Profile } from '../types';
+import { email, github, linkedin, resume } from '../data';
 
-export function Hero({ profile, stats }: { profile: Profile; stats: { label: string; value: string }[] }) {
+export function Hero() {
   return (
-    <section id="top" className="hero container">
-      <div className="hero-copy">
-        <div className="pill"><span className="pulse" /> {profile.availability}</div>
-        <p className="eyebrow-line">Calgary, Canada · Backend / .NET / Full-stack</p>
-        <h1>{profile.title}</h1>
-        <p className="hero-lead">{profile.intro}</p>
-        <div className="hero-actions">
-          <a className="primary-btn" href="#case-study">View DayhomeFlow</a>
-          <a className="secondary-btn" href="#work">Explore projects</a>
-          <a className="secondary-btn" href={profile.resume} target="_blank" rel="noreferrer">Download resume</a>
-        </div>
-        <div className="stats-row">
-          {stats.map((stat) => (
-            <div className="stat-card" key={stat.label}>
-              <strong>{stat.value}</strong>
-              <span>{stat.label}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="hero-panel" aria-label="backend engineering profile preview">
-        <div className="panel-top"><span /> <span /> <span /></div>
-        <pre>{`const Musa = {
-  focus: ['Backend APIs', 'SQL systems', 'Production web apps'],
-  primaryStack: ['C#', 'ASP.NET Core', 'PostgreSQL'],
-  supportingStack: ['Django', 'React', 'TypeScript'],
-  flagshipProduct: 'DayhomeFlow',
-  lookingFor: 'backend / .NET / full-stack opportunity'
-};`}</pre>
-        <div className="architecture-card">
-          <div>
-            <span className="tiny-label">What you can review</span>
-            <strong>Live software, architecture decisions, technical reports, demos, and project evidence organized for a quick engineering review.</strong>
-          </div>
+    <section className="hero" id="top">
+      <div className="hero-text">
+        <h1>Musa Jawad</h1>
+        <p className="role">Backend software engineer in Calgary</p>
+        <p className="lead">
+          I built <a href="#dayhomeflow">DayhomeFlow</a>, the app Calgary dayhome providers use to track attendance
+          and send their invoices. I also trained{' '}
+          <a href="#reader">the model inside it that reads handwritten sign-in sheets</a>.
+        </p>
+        <p className="lead">
+          I mostly work in C#, ASP.NET Core and PostgreSQL, with React on the front. I’m looking for a backend, .NET
+          or full-stack job.
+        </p>
+        <div className="actions">
+          <a className="button" href={`mailto:${email}`}>Email me</a>
+          <a href={resume} target="_blank" rel="noreferrer">Resume</a>
+          <a href={github} target="_blank" rel="noreferrer">GitHub</a>
+          <a href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
         </div>
       </div>
+      <img
+        className="hero-photo"
+        src="/assets/profile/musa-about.webp"
+        alt="Musa by the water, arms crossed, in a two-tone baseball jersey"
+        width={849}
+        height={1200}
+      />
     </section>
   );
 }
