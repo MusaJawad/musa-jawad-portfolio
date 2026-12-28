@@ -18,10 +18,10 @@ export const readerLinks: Link[] = [
 export const projects: Project[] = [
   {
     title: 'Multiplayer Agar.io clone',
-    year: '2025',
+    year: 'Jan to Apr 2025',
     kind: 'Team of five, University of Calgary',
     text: 'Players in different browsers share one game and see each other move. A proxy sends every move to a main server, which copies the game to backups. If the main server goes down, the backups elect a new one.',
-    stack: 'Django, WebSockets, Phaser, TypeScript, SQL',
+    stack: 'Python, Django, WebSockets, Phaser, TypeScript, SQL',
     links: [{ label: 'Read the report', href: '/assets/reports/agario-clone-report.pdf' }],
     image: '/assets/projects/agario-two-players.webp',
     alt: 'Two browser windows side by side showing the same two players in one game',
@@ -44,9 +44,9 @@ export const projects: Project[] = [
   {
     title: 'MediScanner',
     year: 'Sep 2023 to Jun 2025',
-    kind: 'Team project',
-    text: 'Medicine labels are hard to read, especially for older people. Take a photo and MediScanner finds the Canadian drug number, looks it up, and shows the dosage, interactions and side effects. We also built a stand that holds the package for the camera.',
-    stack: 'React, Node.js, Firebase, PaddleOCR, Capacitor',
+    kind: 'University capstone, team of five',
+    text: 'Medicine labels are hard to read, especially for older people. Take a photo and MediScanner finds the Canadian drug number, looks it up, and shows the dosage, interactions and side effects. We also built a stand that holds the package for the camera. I trained the text reader and wrote the Raspberry Pi code for the cameras and motors. As a team we read the drug number correctly 95.7% of the time over 500+ tests.',
+    stack: 'React, Node.js, Firebase, PaddleOCR, Python, Raspberry Pi, Capacitor',
     links: [{ label: 'Read the report', href: '/assets/reports/mediscanner-technical-report.pdf' }],
     image: '/assets/projects/mediscanner-ibuprofen.webp',
     alt: 'MediScanner showing dosage, interactions and side effects for ibuprofen',
@@ -107,7 +107,7 @@ export const jobs: Job[] = [
     dates: 'Feb to Jul 2024',
     points: [
       'Built calculators that turn the facts of a legal case into filing deadlines and the forms you need.',
-      'Worked in a team of five and shipped the platform on time.',
+      'Worked in a team of five, tested edge cases with Jest, and finished with 5/5 feedback from the CEO.',
     ],
   },
   {

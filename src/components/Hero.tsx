@@ -5,10 +5,10 @@ export function Hero() {
     <section className="hero" id="top">
       <div className="hero-text">
         <h1>Musa Jawad</h1>
-        <p className="role">Backend software engineer in Calgary</p>
+        <p className="role">Full stack software engineer in Calgary</p>
         <p className="lead">
           I built <a href="#dayhomeflow">DayhomeFlow</a>, the app Calgary dayhome providers use to track attendance
-          and send their invoices. I also trained{' '}
+          and fill in their invoices. I also trained{' '}
           <a href="#reader">the model inside it that reads handwritten sign-in sheets</a>.
         </p>
         <p className="lead">

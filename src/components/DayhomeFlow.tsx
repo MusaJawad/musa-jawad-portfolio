@@ -11,6 +11,7 @@ export function DayhomeFlow() {
           <p className="intro">
             A dayhome is childcare run out of someone’s house. Every month the provider has to copy each child’s hours
             onto their agency’s Excel form. DayhomeFlow records the hours as kids come and go, then fills in the form.
+            For now it works with one Calgary agency’s form.
           </p>
           <Links links={dayhomeflowLinks} />
         </div>
@@ -53,6 +54,7 @@ export function DayhomeFlow() {
               <li>The app is React and TypeScript on Vercel.</li>
               <li>Every query is limited to the signed-in provider, so nobody can see another dayhome’s children.</li>
               <li>Invoices are written into the real Excel template with ClosedXML, which keeps the agency’s layout.</li>
+              <li>I use AI tools to help build it. I decide what gets built, and I check the code before it goes live.</li>
             </ul>
           </div>
         </figure>
